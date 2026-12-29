@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Der Dunkle Orden</title>
+<meta name="description" content="Der Dunkle Orden – Diablo IV Clan: Endgame-Builds, Kurast-Unterstadt-Guides, Runen-Kombinationen und Live-Event-Timer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- ========== SVG-Sprite (Icons, Runen, Ecken) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-corner" viewBox="0 0 22 22"><path d="M1 21V1h20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 5h5M5 5v5" stroke="currentColor" stroke-width="1"/><rect x="3" y="3" width="3" height="3" fill="currentColor" transform="rotate(45 4.5 4.5)"/></symbol>
+    <symbol id="i-rune-div" viewBox="0 0 64 20"><path d="M2 10h14M48 10h14" stroke="currentColor"/><path d="M32 1l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M32 5v10M28 8l4 2 4-2" fill="none" stroke="#a878ff" stroke-width="1.4"/><circle cx="19" cy="10" r="1.6" fill="currentColor"/><circle cx="45" cy="10" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15.5" cy="9" r="1.5" fill="currentColor"/></symbol>
+    <!-- Klassen -->
+    <symbol id="c-warlock" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.6L12 17l-6.3 4.6L8 14 2 9.4h7.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="c-necro" viewBox="0 0 24 24"><path d="M12 3c-4.4 0-7.5 3-7.5 7 0 2.4 1.1 4.2 2.9 5.3V19h2.2v-2h1.4v2h2v-2h1.4v2h2.2v-3.7c1.8-1.1 2.9-2.9 2.9-5.3 0-4-3.1-7-7.5-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9" cy="11" r="1.7" fill="currentColor"/><circle cx="15" cy="11" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="c-barb" viewBox="0 0 24 24"><path d="M6 21L17 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 4c3 0 6 1.5 7.5 4.5-2 .5-3.6 0-5-1L13 10c-1-1.4-1.5-3-1-5z" fill="currentColor"/></symbol>
+    <symbol id="c-rogue" viewBox="0 0 24 24"><path d="M5 3c7 3 10 9 6 18M5 3c5 1 11 6 9 13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h15m-3-3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="c-sorc" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.3 1.6 1 2.5 2 3-.4-3 0-6 1-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 22v-4M9 21l1-3M15 21l-1-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="c-spirit" viewBox="0 0 24 24"><path d="M19 3C10 4 5 10 5 19l2-1c1-5 4-9 9-11-4 3-6 7-6.5 11C17 17 21 10 19 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 19l-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="c-druid" viewBox="0 0 24 24"><path d="M12 21V11M12 11c-4 0-7-3-7-7 4 0 7 3 7 7zM12 14c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="c-paladin" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7v10M8 11h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <!-- Events -->
+    <symbol id="e-boss" viewBox="0 0 24 24"><path d="M4 4c1 3 3 4 5 4h6c2 0 4-1 5-4-.5 4-2 6-4 7l1 5-3 4h-4l-3-4 1-5C6 10 4.5 8 4 4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></symbol>
+    <symbol id="e-helltide" viewBox="0 0 24 24"><path d="M3 15c2-1 3 1 5 0s2-3 4-3 2 2 4 2 3-2 5-1M3 19c2-1 3 1 5 0s2-2 4-2 2 2 4 2 3-1 5-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3c1 2.5 3 3.3 3 6a3 3 0 0 1-6 0c0-1.2.6-2 1.2-2.6.2 1 .6 1.5 1.2 1.8-.2-1.8 0-3.5.6-5.2z" fill="currentColor"/></symbol>
+    <symbol id="e-legion" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9l4 3 4-3M12 12v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <!-- Tipps / Runen -->
+    <symbol id="i-sigil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3l2.6 13.5L5 8h14l-9.6 8.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rune" viewBox="0 0 16 16"><path d="M8 1l6 7-6 7-6-7z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 4v8M5.5 7L8 9l2.5-2" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.3 15.3 0 0 0-5.4 0L8.8 4a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.8 16.8 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4zM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Der Dunkle Orden – zur Startseite">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9ae"/><stop offset=".5" stop-color="#e8a25f"/><stop offset="1" stop-color="#8a4a1e"/></linearGradient>
+          <radialGradient id="lg-fire" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#bcd0ff"/><stop offset=".45" stop-color="#a878ff"/><stop offset="1" stop-color="#3c2682" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="20" cy="22" r="14" fill="url(#lg-fire)" opacity=".7"/>
+        <path d="M20 2l16 18-16 18L4 20z" fill="none" stroke="url(#lg-gold)" stroke-width="2"/>
+        <path d="M20 8l10 12-10 12-10-12z" fill="none" stroke="url(#lg-gold)" stroke-width="1"/>
+        <path d="M14 13l6 4 6-4M20 17v12M15 24h10" fill="none" stroke="url(#lg-gold)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text"><strong>Der Dunkle Orden</strong><span>Diablo IV Clan</span></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menü öffnen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#builds">Build-Guides</a></li>
+        <li><a href="#timer">Boss-Timer</a></li>
+        <li><a href="#endgame">Kurast-Unterstadt</a></li>
+        <li><a href="#calculator">Equipment-Calculator</a></li>
+        <li><a href="#discord">Discord</a></li>
+        <li class="nav-cta"><a class="btn btn--blood btn--sm" href="https://discord.gg/zPeMXfE9JZ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Community Discord Join</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--blood btn--sm header-cta" href="https://discord.gg/zPeMXfE9JZ" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-discord"/></svg>Discord Join
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-media media">
+    <img src="assets/images/hero-banner.jpg" width="1376" height="768" alt="Der Dunkle Orden: gotische Clan-Festung bei Mondnacht mit Kupfer-Schriftzug" fetchpriority="high">
+    <span class="ph-label"><code>assets/images/hero-banner.jpg · 1376×768</code></span>
+  </div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="clan-crest"><i></i>Diablo IV Clan · Sanktuario<i></i></span>
+    <h1><span class="sr-only">Der Dunkle Orden – </span>Gemeinsam beherrschen wir die <em>Hölle</em> von Sanktuario</h1>
+    <p class="lead">Die Heimat des Dunklen Ordens: Endgame-Builds, Kurast-Guides &amp; Runen-Kombinationen für Season-Champions und alle, die mit uns in die Tiefe steigen.</p>
+    <div class="hero-actions">
+      <a class="btn btn--gold" href="https://discord.gg/zPeMXfE9JZ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Dem Orden beitreten</a>
+      <a class="btn btn--ghost" href="#builds">Top-Builds ansehen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--blood" href="#timer">Boss-Timer prüfen</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>8</b><span>Klassen-Guides</span></div>
+      <div><b>Qual IV</b><span>Endgame-getestet</span></div>
+      <div><b id="heroNext">--:--</b><span>Nächster Weltboss</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-sep" aria-hidden="true">
+  <svg viewBox="0 0 560 28"><path d="M0 14h236M324 14h236" stroke="currentColor" stroke-width="1"/><path d="M280 2l12 12-12 12-12-12z" fill="#08090f" stroke="currentColor" stroke-width="1.5"/><path d="M280 7v14M275 11l5 3 5-3" stroke="#a878ff" stroke-width="1.5" fill="none"/><path d="M244 14l8-6v12zM316 14l-8-6v12z" fill="currentColor"/></svg>
+</div>
+
+<!-- ========== KLASSEN / TIERLIST ========== -->
+<section class="band band--pattern" id="builds">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Build-Tierlist</span>
+      <h2>Wähle deine Klasse</h2>
+      <div class="rune-divider" aria-hidden="true"><svg><use href="#i-rune-div"/></svg></div>
+      <p>Die stärksten Endgame-Builds für jede Klasse. Ein Klick auf „Guide öffnen“ zeigt dir Skill-Leiste, Spielweise sowie Stärken und Schwächen des Builds.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Nach Tier filtern">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Alle Klassen</button>
+      <button class="chip" type="button" data-filter="S" aria-pressed="false">S-Tier</button>
+      <button class="chip" type="button" data-filter="A" aria-pressed="false">A-Tier</button>
+      <button class="chip" type="button" data-filter="B" aria-pressed="false">B-Tier</button>
+    </div>
+
+    <div class="class-grid" id="classGrid">
+      <!-- Karten werden aus CLASS_DATA gerendert (siehe Script unten) -->
+    </div>
+    <p class="data-note">Tier-Einstufungen und Build-Namen sind Beispieldaten. Passe sie in <code>CLASS_DATA</code> im Script an.</p>
+  </div>
+</section>
+
+<!-- ========== ENDGAME & MECHANICS ========== -->
+<section class="band" id="endgame">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Endgame &amp; Mechaniken</span>
+      <h2>Kurast-Unterstadt, Siegel &amp; Runen</h2>
+      <div class="rune-divider" aria-hidden="true"><svg><use href="#i-rune-div"/></svg></div>
+      <p>Alles, was du nach der Kampagne brauchst: wie du Unterstadt-Läufe beschleunigst, welche Alptraumsiegel sich lohnen, welche Mythischen Uniques du jagen solltest und welche Runen zusammenpassen.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Endgame-Themen">
+      <button class="tab" role="tab" id="tab-undercity" aria-controls="panel-undercity" aria-selected="true">Kurast-Unterstadt</button>
+      <button class="tab" role="tab" id="tab-sigils" aria-controls="panel-sigils" aria-selected="false" tabindex="-1">Alptraumsiegel</button>
+      <button class="tab" role="tab" id="tab-mythic" aria-controls="panel-mythic" aria-selected="false" tabindex="-1">Mythische Uniques</button>
+      <button class="tab" role="tab" id="tab-runes" aria-controls="panel-runes" aria-selected="false" tabindex="-1">Runen-Kombos</button>
+    </div>
+
+    <!-- Unterstadt -->
+    <div class="panel-grid" role="tabpanel" id="panel-undercity" aria-labelledby="tab-undercity">
+      <article class="tip glass"><div class="tip-head"><svg aria-hidden="true"><use href="#i-sigil"/></svg><h3>Zeit ist die Währung</h3></div><p>Jeder Lauf startet mit einem Countdown. Elite-Gegner und Geister-Obelisken verlängern ihn. Priorisiere Elitegruppen statt jedes Trash-Pack.</p><span class="kpi">+ Zeit pro Elite</span></article>
+      <article class="tip glass"><div class="tip-head"><svg aria-hidden="true"><use href="#i-sigil"/></svg><h3>Tribute richtig einsetzen</h3></div><p>Tribute bestimmen Belohnungsart und Multiplikator. Spare seltene Tribute für Läufe, in denen dein Build die Endstufe sicher erreicht.</p><span class="kpi">Loot-Multiplikator</span></article>
+      <article class="tip glass"><div class="tip-head"><svg aria-hidden="true"><use href="#i-sigil"/></svg><h3>Bestechungen nutzen</h3></div><p>Mit Bestechungen beim Händler am Eingang tauschst du Gegnerdichte gegen Belohnung. Für Speed-Builds lohnt sich die höhere Dichte fast immer.</p><span class="kpi">Dichte ↔ Belohnung</span></article>
+      <article class="tip glass"><div class="tip-head"><svg aria-hidden="true"><use href="#i-sigil"/></svg><h3>Boss-Etage vorbereiten</h3></div><p>Lade Ultimate-Skills und Tränke vor dem letzten Portal. Der Endboss skaliert mit Stufe – nicht mit deiner Restzeit.</p><span class="kpi">Letztes Portal</span></article>
+    </div>
+
+    <!-- Siegel -->
+    <div class="glass table-wrap" role="tabpanel" id="panel-sigils" aria-labelledby="tab-sigils" hidden>
+      <table>
+        <thead><tr><th>Affix</th><th>Bewertung</th><th>Warum</th><th>Tipp</th></tr></thead>
+        <tbody>
+          <tr><td>Reiche Schatzkammer</td><td>Immer nehmen</td><td>Mehr Gold und Materialien pro Lauf</td><td>Mit Nachtmahr-Tributen stapeln</td></tr>
+          <tr><td>Erhöhte Erfahrung</td><td>Leveln</td><td>Schnellerer Paragon-Fortschritt</td><td>Vor allem bei Paragon unter 200</td></tr>
+          <tr><td>Blitz-Entladung</td><td>Meiden</td><td>Hoher Burst-Schaden bei engen Gängen</td><td>Mit Fernkampf-Builds noch spielbar</td></tr>
+          <tr><td>Schattenhaftes Ausweichen</td><td>Meiden</td><td>Elitegegner werden kurz unverwundbar</td><td>Kostet Zeit bei Speed-Läufen</td></tr>
+          <tr><td>Dornen-Aura</td><td>Neutral</td><td>Gefährlich nur ohne Lebensentzug</td><td>Barbar und Totenbeschwörer ignorieren es</td></tr>
+          <tr><td>Verderbte Brunnen</td><td>Meiden</td><td>Kein Heilen an Brunnen</td><td>Nur mit starker Selbstheilung nehmen</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mythische -->
+    <div class="uniq-grid" role="tabpanel" id="panel-mythic" aria-labelledby="tab-mythic" hidden>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-harlequin-crest.svg" alt="Icon: Harlekinskrone (Shako)"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Helm</span><h3>Harlekinskrone</h3><p>+Ränge auf alle Fertigkeiten und Schadensreduktion. Passt in nahezu jeden Build.</p></div></article>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-starless-skies.svg" alt="Icon: Ring der sternlosen Himmel"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Ring</span><h3>Ring der sternlosen Himmel</h3><p>Ressourcenkosten sinken, Schaden steigt mit jedem Kern-Skill-Einsatz.</p></div></article>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-tyraels-might.svg" alt="Icon: Tyraels Macht (Brustrüstung)"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Brust</span><h3>Tyraels Macht</h3><p>Göttliche Barriere und heiliger Schaden in der Nähe. Stark für Nahkampf-Builds.</p></div></article>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-grandfather.svg" alt="Icon: Großvater (Zweihandschwert)"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Zweihänder</span><h3>Großvater</h3><p>Hoher Kritischer Schadensbonus. Der Klassiker für Barbaren und Druiden.</p></div></article>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-andariels-visage.svg" alt="Icon: Andariels Antlitz (Helm)"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Helm</span><h3>Andariels Antlitz</h3><p>Giftnova bei Treffern und Lebensentzug. Gute Wahl für Angriffsgeschwindigkeits-Builds.</p></div></article>
+      <article class="uniq glass"><div class="media"><img src="assets/images/mythic-doombringer.svg" alt="Icon: Untergangsbringer (Schwert)"><span class="ph-label"><svg><use href="#i-image"/></svg></span></div><div><span class="slot">Einhänder</span><h3>Untergangsbringer</h3><p>Schattenschaden-Aura und mehr Maximales Leben. Defensiv und offensiv zugleich.</p></div></article>
+    </div>
+
+    <!-- Runen -->
+    <div class="glass table-wrap" role="tabpanel" id="panel-runes" aria-labelledby="tab-runes" hidden>
+      <table>
+        <thead><tr><th>Runenwort</th><th>Ritual + Anrufung</th><th>Effekt</th><th>Ideal für</th></tr></thead>
+        <tbody>
+          <tr><td>Einsicht</td><td><span class="rune"><svg><use href="#i-rune"/></svg>Yul</span><span class="plus">+</span><span class="rune inv"><svg><use href="#i-rune"/></svg>Qax</span></td><td>Ressourcen-Regeneration nach Ausweichen</td><td>Zauberer, Jäger</td></tr>
+          <tr><td>Unendlichkeit</td><td><span class="rune"><svg><use href="#i-rune"/></svg>Cir</span><span class="plus">+</span><span class="rune inv"><svg><use href="#i-rune"/></svg>Ohm</span></td><td>Gegner werden periodisch verwundbar</td><td>Alle Builds mit Ressourcen-Ausgabe</td></tr>
+          <tr><td>Bollwerk</td><td><span class="rune"><svg><use href="#i-rune"/></svg>Tal</span><span class="plus">+</span><span class="rune inv"><svg><use href="#i-rune"/></svg>Eom</span></td><td>Barriere beim Erleiden von Schaden</td><td>Barbar, Geistgeborener</td></tr>
+          <tr><td>Rufer der Toten</td><td><span class="rune"><svg><use href="#i-rune"/></svg>Neo</span><span class="plus">+</span><span class="rune inv"><svg><use href="#i-rune"/></svg>Lac</span></td><td>Beschwört zusätzliche Diener-Wellen</td><td>Totenbeschwörer</td></tr>
+          <tr><td>Höllenpakt</td><td><span class="rune"><svg><use href="#i-rune"/></svg>Bac</span><span class="plus">+</span><span class="rune inv"><svg><use href="#i-rune"/></svg>Wat</span></td><td>Feuer-Explosion bei kritischen Treffern</td><td>Hexenmeister, Zauberer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">Runen-Paarungen und Effekte sind redaktionelle Beispiele. Ersetze sie durch die Werte des aktuellen Patches.</p>
+  </div>
+</section>
+
+<!-- ========== BOSS-TIMER ========== -->
+<section class="band band--ash" id="timer">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live-Events</span>
+      <h2>Weltbosse, Höllenfluten &amp; Legionen</h2>
+      <div class="rune-divider" aria-hidden="true"><svg><use href="#i-rune-div"/></svg></div>
+      <p>Countdowns in deiner Ortszeit. Markiere Events mit der Glocke, damit sie 5 Minuten vor dem Start hervorgehoben werden.</p>
+    </div>
+
+    <div class="timer-layout">
+      <div class="subnav glass" role="group" aria-label="Events filtern">
+        <button type="button" data-ev="all" aria-pressed="true">Alle Events <span class="count" data-count="all">0</span></button>
+        <button type="button" data-ev="boss" aria-pressed="false">Weltbosse <span class="count" data-count="boss">0</span></button>
+        <button type="button" data-ev="helltide" aria-pressed="false">Höllenflut <span class="count" data-count="helltide">0</span></button>
+        <button type="button" data-ev="legion" aria-pressed="false">Legion <span class="count" data-count="legion">0</span></button>
+        <button type="button" data-ev="marked" aria-pressed="false">Markiert <span class="count" data-count="marked">0</span></button>
+      </div>
+      <div>
+        <div class="clock-line"><span><span class="live-dot" aria-hidden="true"></span>Demo-Zeitplan (simuliert)</span><span>Ortszeit <b id="localClock">--:--:--</b></span></div>
+        <div class="events" id="events" aria-live="off"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EQUIPMENT-CALCULATOR ========== -->
+<section class="band band--pattern" id="calculator">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Equipment-Calculator</span>
+      <h2>Wie viel Schaden bringt dein Gear?</h2>
+      <div class="rune-divider" aria-hidden="true"><svg><use href="#i-rune-div"/></svg></div>
+      <p>Trage die Werte aus deinem Charakterbogen ein. Der Rechner zeigt, welcher Multiplikator am meisten beiträgt – so weißt du, welches Affix du als Nächstes meisterwerken solltest.</p>
+    </div>
+    <div class="calc">
+      <form class="glass frame" id="calcForm" autocomplete="off">
+        <svg class="corner tl" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#i-corner"/></svg>
+        <div class="field"><label for="c-weapon">Waffenschaden</label><input id="c-weapon" type="number" min="0" step="1" value="2400" inputmode="numeric"></div>
+        <div class="field"><label for="c-main">Hauptattribut</label><input id="c-main" type="number" min="0" step="1" value="3200" inputmode="numeric"></div>
+        <div class="field"><label for="c-add">Additiver Schaden %</label><input id="c-add" type="number" min="0" step="1" value="850" inputmode="numeric"></div>
+        <div class="field"><label for="c-vuln">Verwundbar-Schaden %</label><input id="c-vuln" type="number" min="0" step="1" value="120" inputmode="numeric"></div>
+        <div class="field"><label for="c-cc">Kritische Trefferchance %</label><input id="c-cc" type="number" min="0" max="100" step="0.5" value="55" inputmode="decimal"></div>
+        <div class="field"><label for="c-cd">Kritischer Schaden %</label><input id="c-cd" type="number" min="0" step="1" value="240" inputmode="numeric"></div>
+      </form>
+      <div class="calc-result glass" aria-live="polite">
+        <span class="eyebrow">Erwarteter Schaden pro Treffer</span>
+        <div class="big" id="calcTotal">–</div>
+        <div class="mults" id="calcMults"></div>
+        <small>Vereinfachtes Modell: Waffe × (1 + Attribut/1000) × (1 + Additiv) × (1 + Verwundbar) × (1 + Krit-Chance × Krit-Schaden). Ignoriert Skill-Koeffizienten und globale Multiplikatoren aus Aspekten.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DISCORD ========== -->
+<section class="band band--ash" id="discord">
+  <div class="wrap discord">
+    <div class="discord-copy reveal">
+      <span class="eyebrow">Unser Discord</span>
+      <h2>Werde Teil des Ordens</h2>
+      <div class="rune-divider" aria-hidden="true"><svg><use href="#i-rune-div"/></svg></div>
+      <p class="lead">Im Discord des Dunklen Ordens planen wir Läufe, teilen Builds und rufen uns gegenseitig zu jedem Weltboss. Neue Mitglieder sind willkommen, egal ob Paragon 50 oder 300.</p>
+      <ul class="perks">
+        <li class="glass"><svg aria-hidden="true"><use href="#i-sigil"/></svg><div><b>Gruppensuche</b><span>Mitspieler für Unterstadt, Grube und Höllenflut finden.</span></div></li>
+        <li class="glass"><svg aria-hidden="true"><use href="#e-boss"/></svg><div><b>Boss-Pings</b><span>Rolle wählen und vor jedem Weltboss benachrichtigt werden.</span></div></li>
+        <li class="glass"><svg aria-hidden="true"><use href="#c-warlock"/></svg><div><b>Build-Hilfe</b><span>Gear und Skills hochladen, Feedback vom Orden bekommen.</span></div></li>
+        <li class="glass"><svg aria-hidden="true"><use href="#e-legion"/></svg><div><b>Clan-Abende</b><span>Gemeinsame Raids und Season-Start-Events im Voice-Chat.</span></div></li>
+      </ul>
+      <div class="invite-row">
+        <a class="btn btn--discord" data-discord target="_blank" rel="noopener" href="https://discord.gg/zPeMXfE9JZ"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord beitreten</a>
+        <div class="invite-copy"><code id="dcInviteText">discord.gg/zPeMXfE9JZ</code><button type="button" id="dcCopy">Kopieren</button></div>
+      </div>
+    </div>
+
+    <aside class="dc-widget glass frame" aria-label="Discord-Server live">
+      <svg class="corner tl" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#i-corner"/></svg>
+      <div class="dc-head">
+        <span class="dc-logo"><svg aria-hidden="true"><use href="#i-discord"/></svg></span>
+        <div><h3 id="dcName">Der Dunkle Orden</h3><span class="dc-online" id="dcOnline">– online</span></div>
+      </div>
+      <div class="dc-body">
+        <div><div class="dc-label">Gerade online</div><div class="dc-members" id="dcMembers"></div></div>
+        <div id="dcChannelsWrap"><div class="dc-label">Voice-Kanäle</div><div class="dc-channels" id="dcChannels"></div></div>
+      </div>
+      <div class="dc-foot">
+        <a class="btn btn--discord" data-discord target="_blank" rel="noopener" href="https://discord.gg/zPeMXfE9JZ">Server beitreten</a>
+        <p class="dc-note" id="dcNote"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="#home" aria-label="Der Dunkle Orden – nach oben">
+          <span class="logo-text"><strong>Der Dunkle Orden</strong><span>Diablo IV Clan</span></span>
+        </a>
+        <p>Guides, Builds und Tools von Spielern für Spieler. Werbefrei und Community-getrieben.</p>
+        <div class="socials">
+          <a href="https://discord.gg/zPeMXfE9JZ" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg></a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12c0 1.3.1 2.6.4 3.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://twitch.tv/" target="_blank" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 2L2.5 6v14h5v2.5h2.8l2.6-2.5h4L21.5 15V2zm15.5 12l-3 3h-4.5L9.5 19.5V17h-4V4h14zM15 7.5h2v5.5h-2zm-5 0h2v5.5h-2z"/></svg></a>
+          <a href="https://reddit.com/r/diablo4" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.2a10.9 10.9 0 0 0-5.9 1.8A2.2 2.2 0 1 0 3.2 14a4.3 4.3 0 0 0 0 .7c0 3.5 4 6.3 8.9 6.3s8.9-2.8 8.9-6.3a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1-1.9zM7.5 13.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6zm8.9 4.2a5.8 5.8 0 0 1-4.4 1.4 5.8 5.8 0 0 1-4.4-1.4.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.8 1.2 4.9 4.9 0 0 0 3.8-1.2.4.4 0 1 1 .6.6zm-.4-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul><li><a href="#builds">Build-Tierlist</a></li><li><a href="#endgame">Kurast-Unterstadt</a></li><li><a href="#endgame">Alptraumsiegel</a></li><li><a href="#endgame">Runen-Kombos</a></li></ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul><li><a href="#timer">Boss-Timer</a></li><li><a href="#calculator">Equipment-Calculator</a></li><li><a href="#endgame">Mythische Uniques</a></li></ul>
+      </div>
+      <div>
+        <h4>Seite</h4>
+        <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="disclaimer">Fan-Projekt, nicht mit Blizzard Entertainment verbunden. Diablo® und Blizzard Entertainment® sind Marken oder eingetragene Marken von Blizzard Entertainment, Inc.</p>
+      <p>© <span id="year">2026</span> Der Dunkle Orden · Diablo IV Clan</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== HINTERGRUNDMUSIK ========== -->
+<div class="music" id="music">
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Hintergrundmusik abspielen">
+    <svg class="ic-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg>
+    <svg class="ic-eq" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="3.5" height="15" rx="1"/><rect x="10.25" y="5" width="3.5" height="15" rx="1"/><rect x="16.5" y="5" width="3.5" height="15" rx="1"/></svg>
+  </button>
+  <div class="music-text"><b>Atmosphäre</b><span>Musik einschalten</span></div>
+  <label class="music-vol" for="musicVol"><span class="sr-only">Lautstärke</span><input id="musicVol" type="range" min="0" max="100" value="50"></label>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
