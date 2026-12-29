@@ -1093,7 +1093,7 @@
       const a = Math.max(0, Math.min(1, p.y / H)) * p.life;
       if (p.y < -10) Object.assign(p, spawn(false));
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `rgba(205,222,255,${a})`); g.addColorStop(.35, `rgba(150,120,255,${a * .6})`); g.addColorStop(1, "rgba(60,38,130,0)");
+      g.addColorStop(0, `rgba(252,230,208,${a})`); g.addColorStop(.35, `rgba(255,140,120,${a * .6})`); g.addColorStop(1, "rgba(140,17,17,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
     }
     raf = requestAnimationFrame(draw);
